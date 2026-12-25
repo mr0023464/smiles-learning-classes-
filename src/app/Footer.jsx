@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 function Footer() {
   return (
@@ -22,7 +23,7 @@ function Footer() {
 
               <div>
                 <h2 className="text-xl font-bold text-gray-800">
-                  Smile's Learning
+                  Smile&apos;s Learning
                 </h2>
 
                 <p className="text-xs text-pink-500 font-medium">
@@ -33,7 +34,7 @@ function Footer() {
             </div>
 
             <p className="text-gray-600 mt-5 leading-7">
-              Smile's Learning Classes is dedicated to providing quality
+              Smile&apos;s Learning Classes is dedicated to providing quality
               education, personal attention and a positive learning
               environment where every student can learn, grow and achieve
               their goals.
@@ -89,12 +90,12 @@ function Footer() {
             <ul className="space-y-3">
 
               <li>
-                <a
+                <Link
                   href="/"
                   className="text-gray-600 hover:text-pink-500 transition"
                 >
                   Home
-                </a>
+                </Link>
               </li>
 
               <li>
@@ -244,7 +245,7 @@ function Footer() {
               </h4>
 
               <p className="text-sm text-gray-500 mt-2">
-                Supportive teachers who focus on every student's learning.
+                Supportive teachers who focus on every student&apos;s learning.
               </p>
             </div>
 
@@ -291,7 +292,7 @@ function Footer() {
           </h3>
 
           <p className="text-white/90 mt-2">
-            Start your child's learning journey with Smile's Learning Classes.
+            Start your child&apos;s learning journey with Smile&apos;s Learning Classes.
           </p>
 
           <a
@@ -310,7 +311,7 @@ function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
 
             <p className="text-gray-500 text-sm text-center">
-              © 2026 Smile's Learning Classes. All rights reserved.
+              © 2026 Smile&apos;s Learning Classes. All rights reserved.
             </p>
 
             <div className="flex flex-wrap justify-center gap-5 text-sm">

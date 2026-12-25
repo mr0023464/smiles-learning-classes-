@@ -44,7 +44,7 @@ export default function Projects() {
 
         <div className="mt-12 bg-blue-600 text-white p-8 rounded-xl text-center">
             <h2 className="text-2xl font-semibold">Have a Project in Mind?</h2>
-            <p className="mt-3 text-blue-100">Let's work together and turn your idea into reality.</p>
+            <p className="mt-3 text-blue-100">Let&apos;s work together and turn your idea into reality.</p>
             <a href="/contact" className="inline-block mt-5 bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Contact Us</a>
         </div>
         </section>

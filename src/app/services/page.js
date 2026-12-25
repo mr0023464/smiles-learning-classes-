@@ -27,7 +27,7 @@ export default function Services() {
                 </div>
                 <div className="mt-12 bg-blue-600 text-white p-8 rounded-xl text-center">
                     <h2 className="text-2xl font-semibold">Need a Digital Solution?</h2>
-                    <p className="mt-3 text-blue-100">Let's work together and build something useful and amazing.</p>
+                    <p className="mt-3 text-blue-100">Let&apos;s work together and build something useful and amazing.</p>
                     <button className="mt-5 bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Contact Us</button>
                 </div>
             </section>

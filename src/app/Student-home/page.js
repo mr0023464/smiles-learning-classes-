@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function StudentHome() {
   const cards = [
     ['📚', 'My Courses', 'Explore your enrolled courses.', 'View Courses →'],
@@ -32,12 +34,12 @@ export default function StudentHome() {
               <p className="text-sm text-pink-500">Smile&apos;s Learning Classes</p>
             </div>
           </div>
-          <a
+          <Link
             href="/"
             className="px-5 py-2.5 rounded-xl border border-pink-200 text-pink-500 font-semibold hover:bg-pink-50 transition"
           >
             Logout
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
