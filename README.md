@@ -2,6 +2,9 @@
 
 A responsive website for **Smile's Learning Classes** (Gwalior), built with Next.js and Tailwind CSS for school students from Class 5th to 12th.
 
+- **Live Demo:** https://smiles-learning-classes-suum.vercel.app
+- **Source Code:** https://github.com/mr0023464/smiles-learning-classes-
+
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router, Static Export)
