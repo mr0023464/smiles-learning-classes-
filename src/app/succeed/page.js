@@ -5,7 +5,7 @@ export default function Succeed() {
                 <div className="text-center">
                     <p className="text-pink-500 font-semibold">SUCCEED</p>
                     <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mt-3">
-                        Succeed With Smile's Learning Classes
+                        Succeed With Smile&apos;s Learning Classes
                     </h1>
                     <p className="max-w-3xl mx-auto mt-5 text-gray-600 text-lg leading-8">
                         Our goal is to help students achieve their academic goals through consistent learning, practice and proper guidance.
