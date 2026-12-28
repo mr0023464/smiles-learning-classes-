@@ -1,54 +1,161 @@
-const projects = [
-    { icon: "🤖", color: "blue", title: "AI Resume Screening System", description: "An AI-based system that analyzes resumes and helps recruiters find suitable candidates efficiently.", tags: ["Python", "Flask", "AI / ML"] },
-    { icon: "📚", color: "purple", title: "Library Management System", description: "A simple system for managing books, students, issue records and library information.", tags: ["C++", "OOP"] },
-    { icon: "📧", color: "green", title: "Email Spam Detection", description: "A machine learning project that identifies whether an email is spam or a legitimate message.", tags: ["Python", "Machine Learning"] },
-    { icon: "👨‍🎓", color: "orange", title: "Student Management System", description: "A system for storing and managing student records, marks and basic academic information.", tags: ["C"] },
-    { icon: "📊", color: "pink", title: "Data Analysis Project", description: "A project focused on analyzing data and finding useful patterns and insights.", tags: ["Python", "Pandas"] },
-    { icon: "🌐", color: "cyan", title: "Personal Portfolio", description: "A modern personal portfolio website to showcase skills, projects and professional information.", tags: ["Next.js", "Tailwind CSS"] },
-];
+import Link from "next/link";
+import {
+  RESULT_HIGHLIGHTS,
+  TESTIMONIALS,
+  TOPPERS,
+} from "../../lib/coachingData";
 
-export default function Projects() {
-    return (
-        <main className="min-h-screen bg-gray-50">
+// Static Tailwind class map (replaces unsafe dynamic bg-${color}-600 classes)
+const TONE_STYLES = {
+  rose: {
+    banner: "bg-gradient-to-r from-rose-400 to-pink-400",
+    badge: "bg-rose-100 text-rose-700",
+  },
+  pink: {
+    banner: "bg-gradient-to-r from-pink-400 to-fuchsia-400",
+    badge: "bg-pink-100 text-pink-700",
+  },
+  fuchsia: {
+    banner: "bg-gradient-to-r from-fuchsia-400 to-rose-400",
+    badge: "bg-fuchsia-100 text-fuchsia-700",
+  },
+};
 
-        <section className="max-w-6xl mx-auto px-6 py-16">
+export default function ResultsPage() {
+  return (
+    <div className="min-h-screen bg-pink-50">
+      <section className="bg-gradient-to-r from-pink-100 via-pink-50 to-rose-100 py-16">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <p className="text-pink-500 font-semibold text-sm tracking-wide">
+            ACADEMIC EXCELLENCE
+          </p>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mt-3">
+            Our Results &amp; Star Toppers
+          </h1>
+          <p className="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">
+            Celebrating consistent hard work, concept clarity, and outstanding
+            board exam achievements by our students.
+          </p>
+        </div>
+      </section>
 
-        <div className="text-center mb-12">
-
-        <h1 className="text-4xl font-bold text-gray-800">Our Projects</h1>
-
-        <p className="mt-3 text-gray-600">Explore some of our latest projects and work.</p>
-
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        {/* Highlight Metrics */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+          {RESULT_HIGHLIGHTS.map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-white rounded-2xl p-6 text-center shadow-sm border border-pink-100"
+            >
+              <p className="text-3xl font-bold text-pink-500">{stat.value}</p>
+              <p className="font-semibold text-gray-800 text-sm mt-1">
+                {stat.label}
+              </p>
+              <p className="text-xs text-gray-500 mt-1">{stat.detail}</p>
+            </div>
+          ))}
         </div>
 
-
+        {/* Topper Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-                <div key={project.title} className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition">
-                    <div className={`h-40 bg-${project.color}-600 flex items-center justify-center`}>
-                        <span className="text-6xl">{project.icon}</span>
-                    </div>
-                    <div className="p-6">
-                        <h2 className="text-xl font-semibold text-gray-800">{project.title}</h2>
-                        <p className="text-gray-600 mt-3 leading-6">{project.description}</p>
-                        <div className="flex flex-wrap gap-2 mt-4">
-                            {project.tags.map((tag) => (
-                                <span key={tag} className={`bg-${project.color}-100 text-${project.color}-600 px-3 py-1 rounded-full text-sm`}>{tag}</span>
-                            ))}
-                        </div>
-                        <button className="mt-5 text-blue-600 font-medium hover:text-blue-800">View Project →</button>
-                    </div>
+          {TOPPERS.map((student) => {
+            const style = TONE_STYLES[student.tone] || TONE_STYLES.pink;
+            return (
+              <div
+                key={`${student.name}-${student.year}`}
+                className="bg-white rounded-2xl shadow-sm overflow-hidden border border-pink-100 hover:shadow-lg transition"
+              >
+                <div
+                  className={`${style.banner} px-6 py-7 text-white flex items-center justify-between`}
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-white/85">
+                      Batch {student.year}
+                    </p>
+                    <p className="text-3xl font-bold mt-1">{student.score}</p>
+                  </div>
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl">
+                    🏆
+                  </div>
                 </div>
+
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 className="text-xl font-bold text-gray-800">
+                        {student.name}
+                      </h2>
+                      <p className="text-sm text-gray-500 mt-0.5">
+                        {student.classLabel}
+                      </p>
+                    </div>
+                    <span
+                      className={`${style.badge} text-xs font-semibold px-3 py-1 rounded-full shrink-0`}
+                    >
+                      {student.badge}
+                    </span>
+                  </div>
+
+                  <p className="text-gray-600 text-sm mt-4 leading-6 italic">
+                    &ldquo;{student.quote}&rdquo;
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="text-center text-xs text-gray-400 mt-5">
+          Note: Sample topper showcase — replace with your actual student names, photos, and marksheets.
+        </p>
+
+        {/* Parent Reviews */}
+        <div className="mt-16">
+          <div className="text-center mb-10">
+            <p className="text-pink-500 font-semibold text-sm tracking-wide">
+              TESTIMONIALS
+            </p>
+            <h2 className="text-3xl font-bold text-gray-800 mt-2">
+              What Parents &amp; Students Say
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TESTIMONIALS.map((item) => (
+              <div
+                key={item.name}
+                className="bg-white rounded-2xl p-7 border border-pink-100 shadow-sm"
+              >
+                <div className="text-pink-400 mb-3">★★★★★</div>
+                <p className="text-gray-600 text-sm leading-7">
+                  &ldquo;{item.text}&rdquo;
+                </p>
+                <div className="mt-5 pt-4 border-t border-pink-50">
+                  <p className="font-bold text-gray-800 text-sm">{item.name}</p>
+                  <p className="text-xs text-pink-500 mt-0.5">{item.role}</p>
+                </div>
+              </div>
             ))}
+          </div>
         </div>
 
-        <div className="mt-12 bg-blue-600 text-white p-8 rounded-xl text-center">
-            <h2 className="text-2xl font-semibold">Have a Project in Mind?</h2>
-            <p className="mt-3 text-blue-100">Let&apos;s work together and turn your idea into reality.</p>
-            <a href="/contact" className="inline-block mt-5 bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Contact Us</a>
+        {/* CTA */}
+        <div className="mt-14 bg-gradient-to-r from-pink-400 to-rose-400 text-white p-10 rounded-2xl text-center shadow-md">
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Be Our Next Success Story
+          </h2>
+          <p className="mt-3 text-white/95 max-w-2xl mx-auto">
+            Join the upcoming academic batch and experience structured learning,
+            weekly testing, and caring mentorship.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-block mt-6 bg-white text-pink-600 px-7 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition"
+          >
+            Enquire About Admission →
+          </Link>
         </div>
-        </section>
-        </main>
-    );
+      </section>
+    </div>
+  );
 }
-
